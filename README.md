@@ -1,66 +1,92 @@
-# AI Travel Advisor
+# AI Travel Advisor Chat Bot
 
-## Overview
-The AI Travel Advisor is a Python-based chatbot application designed to assist users in planning their travel itineraries. By leveraging an external API, the chatbot can provide personalized travel recommendations based on user preferences.
+An AI-powered conversational travel advisor built with the OpenAI API. It gathers your destination, trip duration, interests, and budget through natural conversation, then generates a complete, personalized travel itinerary.
+
+## Features
+
+- *Conversational trip planning* — ask follow-up questions naturally until it has enough information (destination, duration, interests, and optional constraints like budget)
+- *Structured itinerary export* — type finalize to get the trip plan as clean JSON (trip title, summary, day-by-day itinerary, practical tips, estimated budget)
+- *Token usage tracking* — type usage to see prompt/completion token counts and estimated API cost for the session
 
 ## Project Structure
-```
-ai-travel-advisor
-├── src
-│   ├── main.py               # Entry point of the application
-│   ├── advisor
-│   │   ├── __init__.py       # Package initialization
-│   │   ├── client.py          # API client for external interactions
-│   │   ├── prompts.py         # User prompt templates
-│   │   └── planner.py         # Trip planning logic
-│   └── config
-│       ├── __init__.py       # Configuration package initialization
-│       └── settings.py        # Loads environment variables and settings
-├── tests
-│   └── test_planner.py       # Unit tests for the TripPlanner class
-├── .env.example               # Template for environment variables
-├── .gitignore                 # Files to ignore in version control
-├── requirements.txt           # Required Python packages
-├── pyproject.toml            # Project metadata and dependency management
-└── README.md                  # Project documentation
-```
 
-## Setup Instructions
 
-1. **Clone the Repository**
-   ```bash
-   git clone <repository-url>
-   cd ai-travel-advisor
-   ```
+ai-travel-advisor/
+├── src/
+│   ├── main.py              # Entry point — runs the chat loop
+│   └── advisor/
+│       ├── __init__.py
+│       ├── client.py        # OpenAI API client, response handling, usage tracking
+│       ├── prompts.py       # System prompt defining the advisor's behavior
+│       └── planner.py       # Conversation state and itinerary generation
+├── .env.example              # Template for required environment variables
+├── .gitignore
+├── requirements.txt
+└── README.md
 
-2. **Create a Virtual Environment**
-   It is recommended to create a virtual environment to manage dependencies.
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-   ```
 
-3. **Install Required Packages**
-   Install the necessary packages listed in `requirements.txt`.
-   ```bash
+## Setup
+
+1. *Clone the repository*
+   
+   git clone https://github.com/kerondavid-debug/Project-AI-Travel-Advisor-Chat-bot.git
+   cd Project-AI-Travel-Advisor-Chat-bot
+   
+
+2. *Create a virtual environment*
+   
+   python -m venv .venv
+   .venv\Scripts\activate      # Windows
+   source .venv/bin/activate   # macOS/Linux
+   
+
+3. *Install dependencies*
+   
    pip install -r requirements.txt
-   ```
+   
 
-4. **Set Up Environment Variables**
-   - Rename `.env.example` to `.env`.
-   - Fill in your API key and any other required environment variables in the `.env` file.
-
-5. **Run the Application**
-   Start the chatbot by running the main script.
-   ```bash
-   python src/main.py
-   ```
+4. *Set up your API key*
+   - Copy .env.example to .env
+   - Add your OpenAI API key:
+     
+     OPENAI_API_KEY=your_key_here
+     
 
 ## Usage
-Once the application is running, you can interact with the chatbot to receive travel recommendations and plan your itinerary. Follow the prompts provided by the chatbot to input your travel preferences.
 
-## Contributing
-Contributions are welcome! Please open an issue or submit a pull request for any enhancements or bug fixes.
+Run the chatbot:
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+python src/main.py
+
+
+Chat naturally about your trip. Special commands:
+
+| Command | Description |
+|---|---|
+| finalize | Generate the final itinerary as structured JSON |
+| usage | Show token usage and estimated cost so far |
+| quit / exit | End the session |
+
+### Example
+
+
+You: I want to plan a one week trip to Rwanda
+Advisor: That sounds amazing! To help you plan, could you share your interests and budget?
+You: wildlife, culture, and food. Budget around 2000 euros
+Advisor: Got it! I'll now create your travel plan...
+You: finalize
+--- Final Itinerary (JSON) ---
+{
+  "trip_title": "...",
+  "trip_summary": "...",
+  "day_by_day": [...],
+  "practical_tips": [...],
+  "estimated_budget": "..."
+}
+
+
+## Notes
+
+- Model used: gpt-4o-mini
+- Conversation history is maintained in memory for the duration of each session
+- Estimated costs are approximate, based on OpenAI's published per-token pricing
